@@ -179,11 +179,12 @@ On an Intel Core Ultra 9 275HX with clang 22, the strict wire scanner ingests th
 
 ```
 include/, src/     C++ engine: ingress gate, SCIP and doc ingestors, retrieval index, OpenCode protocol
-tests/             C++ unit tests (ctest) and the Python agent e2e harness
+tests/             C++ unit tests (ctest), Python helper tests (pytest) and the Python agent e2e harness
 fuzz/              LibFuzzer target for the ingest boundary
 benchmarks/        latency benchmark, Docker profiler, agent field trials, checked-in SCIP corpora
 tools/             WebSocket senders, doc bundle builder, graphkv-out artifact builder
 mcp-server/        Binary Star and Local Search MCP servers, OpenCode profiles
+graphkv_core/      dependency-free Python helpers behind the MCP servers, plus a Python SCIP reader
 doc-sidecar/warden Rust Warden router/reasoner and profiling binary
 docs/              architecture and planning notes
 ```
@@ -196,4 +197,4 @@ docs/              architecture and planning notes
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The SCIP schema and its generated bindings in `graphkv_core/scip/` come from [scip](https://github.com/sourcegraph/scip) and are Apache-2.0.

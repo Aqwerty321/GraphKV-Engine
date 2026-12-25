@@ -183,3 +183,11 @@ def test_core_helpers_match_golden(repo: Path):
     for key in want:
         assert got.get(key) == want[key], f"behaviour changed: {key}"
     assert set(got) == set(want)
+
+
+def test_server_reexports_core_objects():
+    """server.py must keep exposing the same helper objects it imports from graphkv_core."""
+    import graphkv_core.intent, graphkv_core.proof, graphkv_core.failure_memory
+    assert server.attach_candidate_proof is graphkv_core.proof.attach_candidate_proof
+    assert server.rank_intent_targets_payload is graphkv_core.intent.rank_intent_targets_payload
+    assert server.record_failure_memory is graphkv_core.failure_memory.record_failure_memory

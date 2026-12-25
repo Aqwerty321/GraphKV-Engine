@@ -1,0 +1,1329 @@
+{
+ "attach_candidate_proof": {
+  "edit_range": {
+   "end_line": 20,
+   "kind": "symbol",
+   "start_line": 15
+  },
+  "evidence_id": "98efdee97775eb8b6be0b0ef",
+  "line": 15,
+  "path": "app/auth/session.py",
+  "range_sha256": "b55053f98052892927f8639ababc851f1406a1996f5d88b181539a46f9d94261",
+  "symbol": "validate_token"
+ },
+ "compiler_diagnostics": [],
+ "config_dependencies_for_path": [
+  "pyproject.toml"
+ ],
+ "error_excerpt": "Traceback (most recent call last):\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'",
+ "extract_execution_evidence": {
+  "compiler_diagnostics": [],
+  "confidence_delta": -0.4,
+  "error_excerpt": "Traceback (most recent call last):\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'\nFAILED tests/test_session.py::test_validate_token_rejects_missing - KeyError",
+  "evidence_contract": "execution_derived_retrieval_signal",
+  "failure_signature": "03a353cfc5a56656c5a9c355",
+  "files": [
+   "app/auth/login.py",
+   "app/auth/session.py",
+   "tests/test_session.py"
+  ],
+  "graph_updates": {
+   "edges": [
+    {
+     "from": "exec-1",
+     "to": "app/auth/login.py",
+     "type": "implicated_file"
+    },
+    {
+     "from": "exec-1",
+     "to": "app/auth/session.py",
+     "type": "implicated_file"
+    },
+    {
+     "from": "exec-1",
+     "to": "tests/test_session.py",
+     "type": "implicated_file"
+    },
+    {
+     "from": "exec-1",
+     "to": "logout",
+     "type": "implicated_symbol"
+    },
+    {
+     "from": "exec-1",
+     "to": "validate_token",
+     "type": "implicated_symbol"
+    },
+    {
+     "from": "exec-1",
+     "to": "login.py",
+     "type": "implicated_symbol"
+    },
+    {
+     "from": "exec-1",
+     "to": "store.validate_token",
+     "type": "implicated_symbol"
+    },
+    {
+     "from": "exec-1",
+     "to": "session.py",
+     "type": "implicated_symbol"
+    },
+    {
+     "from": "exec-1",
+     "to": "test_session.py",
+     "type": "implicated_symbol"
+    },
+    {
+     "from": "exec-1",
+     "to": "03a353cfc5a56656c5a9c355",
+     "type": "observed_failure_signature"
+    }
+   ],
+   "execution_node": "exec-1",
+   "patch_node": null
+  },
+  "log_document": {
+   "chunk_id": "exec-1:logs",
+   "document_id": "exec-1",
+   "heading": "tier_unknown exit=1 command=",
+   "language": "log",
+   "path": "execution/exec-1.log",
+   "text": "# GraphKV Execution Session\nexecution_id: exec-1\nsnapshot_id: None\npatch_id: None\ntier: None\nexit_code: 1\ntimed_out: None\nduration_ms: None\nfailure_signature: 03a353cfc5a56656c5a9c355\nfiles: app/auth/login.py, app/auth/session.py, tests/test_session.py\nsymbols: logout, validate_token, login.py, store.validate_token, session.py, test_session.py\n\n## Error Excerpt\nTraceback (most recent call last):\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'\nFAILED tests/test_session.py::test_validate_token_rejects_missing - KeyError\n\n## Raw Logs\nTraceback (most recent call last):\n  File \"app/auth/login.py\", line 13, in logout\n    store.validate_token(token)\n  File \"app/auth/session.py\", line 17, in validate_token\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'\n\nFAILED tests/test_session.py::test_validate_token_rejects_missing - KeyError\n",
+   "type": "execution_log"
+  },
+  "schema_version": 1,
+  "stack_traces": [
+   {
+    "confidence": "trace",
+    "edit_range": {
+     "end_line": 14,
+     "kind": "symbol_block",
+     "start_line": 12
+    },
+    "evidence_id": "bfbc74d7ee6a0451adc60f05",
+    "line": 13,
+    "path": "app/auth/login.py",
+    "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+    "reasons": [
+     "execution_trace_graft"
+    ],
+    "symbol": "logout"
+   },
+   {
+    "confidence": "trace",
+    "edit_range": {
+     "end_line": 21,
+     "kind": "symbol_block",
+     "start_line": 14
+    },
+    "evidence_id": "d233637c844adbafb911f23a",
+    "line": 17,
+    "path": "app/auth/session.py",
+    "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+    "reasons": [
+     "execution_trace_graft"
+    ],
+    "symbol": "validate_token"
+   }
+  ],
+  "symbols": [
+   "logout",
+   "validate_token",
+   "login.py",
+   "store.validate_token",
+   "session.py",
+   "test_session.py"
+  ],
+  "test_failures": [
+   {
+    "kind": "pytest_failure",
+    "path": "tests/test_session.py",
+    "symbol": "test_validate_token_rejects_missing"
+   }
+  ]
+ },
+ "failure_path_scores": {
+  "app/auth/login.py": 10.0,
+  "app/auth/session.py": 10.0
+ },
+ "file_symbol_candidates": [
+  {
+   "confidence": "fallback",
+   "edit_range": {
+    "end_line": 21,
+    "kind": "symbol_block",
+    "start_line": 5
+   },
+   "evidence_id": "c050ff58a0fec783312a3fee",
+   "line": 5,
+   "numbered_text": "     3: \n     4: \n     5: class SessionStore:\n     6:     def __init__(self):\n     7:         self.sessions = {}",
+   "path": "app/auth/session.py",
+   "range_sha256": "fece2181c54276990192eda29c7166865ef5dd01bf73ee1288a86157b29e4414",
+   "reasons": [
+    "target_file_symbol_index"
+   ],
+   "score": 1.0,
+   "symbol": "SessionStore"
+  },
+  {
+   "confidence": "fallback",
+   "edit_range": {
+    "end_line": 7,
+    "kind": "symbol_block",
+    "start_line": 6
+   },
+   "evidence_id": "e4fac2c490dde6fea65e3c67",
+   "line": 6,
+   "numbered_text": "     4: \n     5: class SessionStore:\n     6:     def __init__(self):\n     7:         self.sessions = {}\n     8: ",
+   "path": "app/auth/session.py",
+   "range_sha256": "82b8c4f7f1e09f7ad4d7fa40a56ad132ab1996ee754b3de1a3853ccaf9e9375e",
+   "reasons": [
+    "target_file_symbol_index"
+   ],
+   "score": 1.0,
+   "symbol": "__init__"
+  },
+  {
+   "confidence": "fallback",
+   "edit_range": {
+    "end_line": 12,
+    "kind": "symbol_block",
+    "start_line": 9
+   },
+   "evidence_id": "3333a21f485a2bb2e8a0376c",
+   "line": 9,
+   "numbered_text": "     7:         self.sessions = {}\n     8: \n     9:     def create_session(self, user_id):\n    10:         token = hashlib.sha256(str(user_id).encode()).hexdigest()\n    11:         self.sessions[token] = user_id",
+   "path": "app/auth/session.py",
+   "range_sha256": "e0f84adb080c69feb01c18ba0b316d0e49a6bb71dd0a473a86a89b44f22cc727",
+   "reasons": [
+    "target_file_symbol_index"
+   ],
+   "score": 1.0,
+   "symbol": "create_session"
+  },
+  {
+   "confidence": "fallback",
+   "edit_range": {
+    "end_line": 21,
+    "kind": "symbol_block",
+    "start_line": 14
+   },
+   "evidence_id": "5605ff69b375c71f97b950fd",
+   "line": 14,
+   "numbered_text": "    12:         return token\n    13: \n    14:     def validate_token(self, token):\n    15:         if not token:\n    16:             raise ValueError(\"missing token\")",
+   "path": "app/auth/session.py",
+   "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+   "reasons": [
+    "target_file_symbol_index"
+   ],
+   "score": 1.0,
+   "symbol": "validate_token"
+  }
+ ],
+ "git_heat_scores": {
+  "README.md": [
+   1790812800,
+   1
+  ],
+  "app/auth/login.py": [
+   1790812800,
+   1
+  ],
+  "app/auth/session.py": [
+   1792454400,
+   2
+  ],
+  "app/billing/invoice.ts": [
+   1790812800,
+   1
+  ],
+  "pyproject.toml": [
+   1790812800,
+   1
+  ],
+  "tests/test_session.py": [
+   1790812800,
+   1
+  ]
+ },
+ "intent_line_window": "    14:     def validate_token(self, token):\n    15:         if not token:\n    16:             raise ValueError(\"missing token\")\n    17:         if token not in self.sessions:\n    18:             raise KeyError(\"expired session\")",
+ "intent_terms": [
+  "expired",
+  "session",
+  "token",
+  "validation",
+  "auth"
+ ],
+ "iter_source_files": [
+  [
+   "README.md",
+   "app/auth/login.py",
+   "app/auth/session.py",
+   "app/billing/invoice.ts",
+   "pyproject.toml",
+   "tests/test_session.py"
+  ],
+  false
+ ],
+ "likely_test_paths": [
+  "tests/test_session.py"
+ ],
+ "load_failure_memory": [
+  {
+   "command": "pytest -q",
+   "error_excerpt": "Traceback (most recent call last):\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'\nFAILED tests/test_session.py::test_validate_token_rejects_missing - KeyError",
+   "evidence_targets": [
+    {
+     "confidence": "trace",
+     "edit_range": {
+      "end_line": 14,
+      "kind": "symbol_block",
+      "start_line": 12
+     },
+     "evidence_id": "bfbc74d7ee6a0451adc60f05",
+     "line": 13,
+     "path": "app/auth/login.py",
+     "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+     "reasons": [
+      "execution_trace_graft"
+     ],
+     "symbol": "logout"
+    },
+    {
+     "confidence": "trace",
+     "edit_range": {
+      "end_line": 21,
+      "kind": "symbol_block",
+      "start_line": 14
+     },
+     "evidence_id": "d233637c844adbafb911f23a",
+     "line": 17,
+     "path": "app/auth/session.py",
+     "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+     "reasons": [
+      "execution_trace_graft"
+     ],
+     "symbol": "validate_token"
+    }
+   ],
+   "execution_id": "exec-1",
+   "execution_tier": null,
+   "exit_code": 1,
+   "files": [],
+   "kind": "sandbox_failure",
+   "observed_at": "2026-11-01T12:00:00+00:00",
+   "patch_id": null,
+   "schema_version": 1,
+   "signature": "4978aea970789c775799ae90",
+   "snapshot_id": null,
+   "symbols": [],
+   "timed_out": null
+  }
+ ],
+ "match_failure_memory": [
+  {
+   "command": "pytest -q",
+   "error_excerpt": "Traceback (most recent call last):\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'\nFAILED tests/test_session.py::test_validate_token_rejects_missing - KeyError",
+   "evidence_targets": [
+    {
+     "confidence": "trace",
+     "edit_range": {
+      "end_line": 14,
+      "kind": "symbol_block",
+      "start_line": 12
+     },
+     "evidence_id": "bfbc74d7ee6a0451adc60f05",
+     "line": 13,
+     "path": "app/auth/login.py",
+     "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+     "reasons": [
+      "execution_trace_graft"
+     ],
+     "symbol": "logout"
+    },
+    {
+     "confidence": "trace",
+     "edit_range": {
+      "end_line": 21,
+      "kind": "symbol_block",
+      "start_line": 14
+     },
+     "evidence_id": "d233637c844adbafb911f23a",
+     "line": 17,
+     "path": "app/auth/session.py",
+     "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+     "reasons": [
+      "execution_trace_graft"
+     ],
+     "symbol": "validate_token"
+    }
+   ],
+   "exit_code": 1,
+   "observed_at": "2026-11-01T12:00:00+00:00",
+   "score": 16,
+   "signature": "4978aea970789c775799ae90",
+   "timed_out": null
+  }
+ ],
+ "mentioned_source_files": [
+  "app/auth/login.py",
+  "app/auth/session.py",
+  "tests/test_session.py"
+ ],
+ "numbered_lines": "     1: \"\"\"Session handling.\"\"\"\n     2: import hashlib\n     3: ",
+ "pytest_failures": [
+  {
+   "kind": "pytest_failure",
+   "path": "tests/test_session.py",
+   "symbol": "test_validate_token_rejects_missing"
+  }
+ ],
+ "query_context_local_evidence": {
+  "adversarial_review": {
+   "findings": [],
+   "verdict": "proceed"
+  },
+  "candidate_count": 1,
+  "decision_contract": "For edits, use a returned evidence_id/edit_range as the patch site or call search_source on the top path+symbol before edit_source_code; do not fall back to directory browsing after coordinates exist.",
+  "edit_beam": [
+   {
+    "confidence": "high",
+    "edit_range": {
+     "end_line": 21,
+     "kind": "symbol_block",
+     "start_line": 14
+    },
+    "evidence_id": "5605ff69b375c71f97b950fd",
+    "hypothesis_id": "H1",
+    "path": "app/auth/session.py",
+    "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+    "score": 56.162,
+    "span_lines": 8,
+    "symbol": "validate_token",
+    "why": [
+     "lexical_tfidf",
+     "path_fingerprint",
+     "git_heatmap",
+     "failure_memory",
+     "symbol_name_match"
+    ]
+   }
+  ],
+  "evidence_packet_id": "007a9c586875ff663c02d3c0",
+  "failure_memory_hits": [
+   {
+    "command": "pytest -q",
+    "error_excerpt": "Traceback (most recent call last):\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'\nFAILED tests/test_session.py::test_validate_token_rejects_missing - KeyError",
+    "evidence_targets": [
+     {
+      "confidence": "trace",
+      "edit_range": {
+       "end_line": 14,
+       "kind": "symbol_block",
+       "start_line": 12
+      },
+      "evidence_id": "bfbc74d7ee6a0451adc60f05",
+      "line": 13,
+      "path": "app/auth/login.py",
+      "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+      "reasons": [
+       "execution_trace_graft"
+      ],
+      "symbol": "logout"
+     },
+     {
+      "confidence": "trace",
+      "edit_range": {
+       "end_line": 21,
+       "kind": "symbol_block",
+       "start_line": 14
+      },
+      "evidence_id": "d233637c844adbafb911f23a",
+      "line": 17,
+      "path": "app/auth/session.py",
+      "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+      "reasons": [
+       "execution_trace_graft"
+      ],
+      "symbol": "validate_token"
+     }
+    ],
+    "exit_code": 1,
+    "observed_at": "2026-11-01T12:00:00+00:00",
+    "score": 4,
+    "signature": "4978aea970789c775799ae90",
+    "timed_out": null
+   }
+  ],
+  "observability": {
+   "beam_width": 1,
+   "ranking_trace_id": "c2f866ba07b4f50a24b4fb11",
+   "risk_level": "high",
+   "top_confidence": 0.9
+  },
+  "ok": true,
+  "ranker_contract": "vague_intent_collapse_before_zero_hesitation_edit",
+  "ranker_error": null,
+  "routing": "graph_plus_local_ranker",
+  "structured_task": {
+   "confidence": 0.9,
+   "likely_subsystem": "app",
+   "objective": "session token app/auth/session.py",
+   "probable_files": [
+    {
+     "confidence": "high",
+     "edit_range": {
+      "end_line": 21,
+      "kind": "symbol_block",
+      "start_line": 14
+     },
+     "evidence_id": "5605ff69b375c71f97b950fd",
+     "path": "app/auth/session.py",
+     "symbol": "validate_token"
+    }
+   ],
+   "risk_level": "high",
+   "rollback_strategy": "use inspect_git_state(diff, target_file) and restore the exact edit_source_code proof range if validation fails",
+   "runtime_signal_present": false,
+   "validation_strategy": {
+    "fallback": "run the smallest build/test command that covers the top causal dependency",
+    "primary": "validate the edited span and its nearest tests, then inspect git diff",
+    "suggested_commands": [
+     "python3 -m py_compile app/auth/session.py"
+    ]
+   }
+  },
+  "target_basis": "target_node_path",
+  "targets": [
+   {
+    "confidence": "high",
+    "edit_range": {
+     "end_line": 21,
+     "kind": "symbol_block",
+     "start_line": 14
+    },
+    "evidence_id": "5605ff69b375c71f97b950fd",
+    "line": 14,
+    "numbered_text": "    12:         return token\n    13: \n    14:     def validate_token(self, token):\n    15:         if not token:\n    16:             raise ValueError(\"missing token\")",
+    "path": "app/auth/session.py",
+    "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+    "reasons": [
+     "lexical_tfidf",
+     "path_fingerprint",
+     "git_heatmap",
+     "failure_memory",
+     "symbol_name_match"
+    ],
+    "score": 56.162,
+    "symbol": "validate_token"
+   }
+  ]
+ },
+ "rank_intent_targets_payload": {
+  "adversarial_review": {
+   "findings": [],
+   "verdict": "proceed"
+  },
+  "edit_beam": [
+   {
+    "confidence": "high",
+    "edit_range": {
+     "end_line": 21,
+     "kind": "symbol_block",
+     "start_line": 14
+    },
+    "evidence_id": "5605ff69b375c71f97b950fd",
+    "hypothesis_id": "H1",
+    "path": "app/auth/session.py",
+    "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+    "score": 63.084,
+    "span_lines": 8,
+    "symbol": "validate_token",
+    "why": [
+     "lexical_tfidf",
+     "path_fingerprint",
+     "git_heatmap",
+     "failure_memory",
+     "symbol_name_match",
+     "centrality_proxy"
+    ]
+   },
+   {
+    "confidence": "high",
+    "edit_range": {
+     "end_line": 9,
+     "kind": "symbol_block",
+     "start_line": 4
+    },
+    "evidence_id": "3874cd937012c3d14a2be17b",
+    "hypothesis_id": "H2",
+    "path": "tests/test_session.py",
+    "range_sha256": "a87cfa72191879b8794b0a62c9d8415021cff3fd982a1b95071b1a5e8285c172",
+    "score": 31.751,
+    "span_lines": 6,
+    "symbol": "test_validate_token_rejects_missing",
+    "why": [
+     "lexical_tfidf",
+     "path_fingerprint",
+     "git_heatmap",
+     "semantic_rebound_tests",
+     "symbol_name_match"
+    ]
+   },
+   {
+    "confidence": "high",
+    "edit_range": {
+     "end_line": 1,
+     "kind": "line",
+     "start_line": 1
+    },
+    "evidence_id": "be9b526bad96677e793df85c",
+    "hypothesis_id": "H3",
+    "path": "app/auth/login.py",
+    "range_sha256": "e8c7475be88839b91c2ffbf47df1e17ae095f82bb09ad7202f448556917f63cb",
+    "score": 27.626,
+    "span_lines": 1,
+    "symbol": null,
+    "why": [
+     "lexical_tfidf",
+     "git_heatmap",
+     "failure_memory"
+    ]
+   }
+  ],
+  "failure_memory_hits": [
+   {
+    "command": "pytest -q",
+    "error_excerpt": "Traceback (most recent call last):\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'\nFAILED tests/test_session.py::test_validate_token_rejects_missing - KeyError",
+    "evidence_targets": [
+     {
+      "confidence": "trace",
+      "edit_range": {
+       "end_line": 14,
+       "kind": "symbol_block",
+       "start_line": 12
+      },
+      "evidence_id": "bfbc74d7ee6a0451adc60f05",
+      "line": 13,
+      "path": "app/auth/login.py",
+      "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+      "reasons": [
+       "execution_trace_graft"
+      ],
+      "symbol": "logout"
+     },
+     {
+      "confidence": "trace",
+      "edit_range": {
+       "end_line": 21,
+       "kind": "symbol_block",
+       "start_line": 14
+      },
+      "evidence_id": "d233637c844adbafb911f23a",
+      "line": 17,
+      "path": "app/auth/session.py",
+      "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+      "reasons": [
+       "execution_trace_graft"
+      ],
+      "symbol": "validate_token"
+     }
+    ],
+    "exit_code": 1,
+    "observed_at": "2026-11-01T12:00:00+00:00",
+    "score": 3,
+    "signature": "4978aea970789c775799ae90",
+    "timed_out": null
+   }
+  ],
+  "intent_contract": "vague_intent_collapse_before_zero_hesitation_edit",
+  "observability": {
+   "beam_width": 3,
+   "ranking_trace_id": "8088002433ac6903b93bd296",
+   "risk_level": "low",
+   "top_confidence": 0.9
+  },
+  "ok": true,
+  "structured_task": {
+   "confidence": 0.9,
+   "likely_subsystem": "app",
+   "objective": "fix expired session token validation",
+   "probable_files": [
+    {
+     "confidence": "high",
+     "edit_range": {
+      "end_line": 21,
+      "kind": "symbol_block",
+      "start_line": 14
+     },
+     "evidence_id": "5605ff69b375c71f97b950fd",
+     "path": "app/auth/session.py",
+     "symbol": "validate_token"
+    },
+    {
+     "confidence": "high",
+     "edit_range": {
+      "end_line": 9,
+      "kind": "symbol_block",
+      "start_line": 4
+     },
+     "evidence_id": "3874cd937012c3d14a2be17b",
+     "path": "tests/test_session.py",
+     "symbol": "test_validate_token_rejects_missing"
+    },
+    {
+     "confidence": "high",
+     "edit_range": {
+      "end_line": 1,
+      "kind": "line",
+      "start_line": 1
+     },
+     "evidence_id": "be9b526bad96677e793df85c",
+     "path": "app/auth/login.py",
+     "symbol": null
+    }
+   ],
+   "risk_level": "low",
+   "rollback_strategy": "use inspect_git_state(diff, target_file) and restore the exact edit_source_code proof range if validation fails",
+   "runtime_signal_present": false,
+   "validation_strategy": {
+    "fallback": "run the smallest build/test command that covers the top causal dependency",
+    "primary": "validate the edited span and its nearest tests, then inspect git diff",
+    "suggested_commands": [
+     "python3 -m pytest tests/test_session.py",
+     "python3 -m py_compile app/auth/session.py",
+     "python3 -m py_compile tests/test_session.py",
+     "python3 -m py_compile app/auth/login.py"
+    ]
+   }
+  },
+  "targets": [
+   {
+    "causal_chain": {
+     "config_dependencies": [
+      "pyproject.toml"
+     ],
+     "failure_memory_signatures": [
+      "4978aea970789c775799ae90"
+     ],
+     "likely_tests": [
+      "tests/test_session.py"
+     ],
+     "primary_span": {
+      "edit_range": {
+       "end_line": 21,
+       "kind": "symbol_block",
+       "start_line": 14
+      },
+      "evidence_id": "5605ff69b375c71f97b950fd",
+      "line": 14,
+      "path": "app/auth/session.py",
+      "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+      "symbol": "validate_token"
+     },
+     "runtime_trace": false,
+     "signals": [
+      "lexical_tfidf",
+      "path_fingerprint",
+      "git_heatmap",
+      "failure_memory",
+      "symbol_name_match",
+      "centrality_proxy"
+     ]
+    },
+    "confidence": "high",
+    "edit_range": {
+     "end_line": 21,
+     "kind": "symbol_block",
+     "start_line": 14
+    },
+    "evidence_id": "5605ff69b375c71f97b950fd",
+    "line": 14,
+    "next_step": "Call query_context with target_node=path, then search_source on the returned symbol/anchor, then edit_source_code immediately.",
+    "numbered_text": "    12:         return token\n    13: \n    14:     def validate_token(self, token):\n    15:         if not token:\n    16:             raise ValueError(\"missing token\")",
+    "path": "app/auth/session.py",
+    "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+    "reasons": [
+     "lexical_tfidf",
+     "path_fingerprint",
+     "git_heatmap",
+     "failure_memory",
+     "symbol_name_match",
+     "centrality_proxy"
+    ],
+    "score": 63.084,
+    "symbol": "validate_token"
+   },
+   {
+    "causal_chain": {
+     "config_dependencies": [
+      "pyproject.toml"
+     ],
+     "failure_memory_signatures": [],
+     "likely_tests": [
+      "tests/test_session.py"
+     ],
+     "primary_span": {
+      "edit_range": {
+       "end_line": 9,
+       "kind": "symbol_block",
+       "start_line": 4
+      },
+      "evidence_id": "3874cd937012c3d14a2be17b",
+      "line": 4,
+      "path": "tests/test_session.py",
+      "range_sha256": "a87cfa72191879b8794b0a62c9d8415021cff3fd982a1b95071b1a5e8285c172",
+      "symbol": "test_validate_token_rejects_missing"
+     },
+     "runtime_trace": false,
+     "signals": [
+      "lexical_tfidf",
+      "path_fingerprint",
+      "git_heatmap",
+      "semantic_rebound_tests",
+      "symbol_name_match"
+     ]
+    },
+    "confidence": "high",
+    "edit_range": {
+     "end_line": 9,
+     "kind": "symbol_block",
+     "start_line": 4
+    },
+    "evidence_id": "3874cd937012c3d14a2be17b",
+    "line": 4,
+    "next_step": "Call query_context with target_node=path, then search_source on the returned symbol/anchor, then edit_source_code immediately.",
+    "numbered_text": "     2: \n     3: \n     4: def test_validate_token_rejects_missing():\n     5:     store = SessionStore()\n     6:     try:",
+    "path": "tests/test_session.py",
+    "range_sha256": "a87cfa72191879b8794b0a62c9d8415021cff3fd982a1b95071b1a5e8285c172",
+    "reasons": [
+     "lexical_tfidf",
+     "path_fingerprint",
+     "git_heatmap",
+     "semantic_rebound_tests",
+     "symbol_name_match"
+    ],
+    "score": 31.751,
+    "symbol": "test_validate_token_rejects_missing"
+   },
+   {
+    "causal_chain": {
+     "config_dependencies": [
+      "pyproject.toml"
+     ],
+     "failure_memory_signatures": [
+      "4978aea970789c775799ae90"
+     ],
+     "likely_tests": [
+      "tests/test_session.py"
+     ],
+     "primary_span": {
+      "edit_range": {
+       "end_line": 1,
+       "kind": "line",
+       "start_line": 1
+      },
+      "evidence_id": "be9b526bad96677e793df85c",
+      "line": 1,
+      "path": "app/auth/login.py",
+      "range_sha256": "e8c7475be88839b91c2ffbf47df1e17ae095f82bb09ad7202f448556917f63cb",
+      "symbol": null
+     },
+     "runtime_trace": false,
+     "signals": [
+      "lexical_tfidf",
+      "git_heatmap",
+      "failure_memory"
+     ]
+    },
+    "confidence": "high",
+    "edit_range": {
+     "end_line": 1,
+     "kind": "line",
+     "start_line": 1
+    },
+    "evidence_id": "be9b526bad96677e793df85c",
+    "line": 1,
+    "next_step": "Call query_context with target_node=path, then search_source on the returned symbol/anchor, then edit_source_code immediately.",
+    "numbered_text": "     1: from app.auth.session import SessionStore\n     2: \n     3: store = SessionStore()",
+    "path": "app/auth/login.py",
+    "range_sha256": "e8c7475be88839b91c2ffbf47df1e17ae095f82bb09ad7202f448556917f63cb",
+    "reasons": [
+     "lexical_tfidf",
+     "git_heatmap",
+     "failure_memory"
+    ],
+    "score": 27.626,
+    "symbol": null
+   }
+  ],
+  "terms": [
+   "expired",
+   "session",
+   "token",
+   "validation"
+  ],
+  "truncated": false
+ },
+ "rank_intent_targets_payload_trace": {
+  "adversarial_review": {
+   "findings": [
+    {
+     "action": "compare the challenger evidence before committing a broad change",
+     "challenger": {
+      "edit_range": {
+       "end_line": 21,
+       "kind": "symbol_block",
+       "start_line": 14
+      },
+      "evidence_id": "d233637c844adbafb911f23a",
+      "path": "app/auth/session.py",
+      "symbol": "validate_token"
+     },
+     "issue": "close competing edit target",
+     "severity": "warn"
+    }
+   ],
+   "verdict": "proceed_with_caution"
+  },
+  "edit_beam": [
+   {
+    "confidence": "trace",
+    "edit_range": {
+     "end_line": 14,
+     "kind": "symbol_block",
+     "start_line": 12
+    },
+    "evidence_id": "bfbc74d7ee6a0451adc60f05",
+    "hypothesis_id": "H1",
+    "path": "app/auth/login.py",
+    "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+    "score": 100.0,
+    "span_lines": 3,
+    "symbol": "logout",
+    "why": [
+     "execution_trace_graft"
+    ]
+   },
+   {
+    "confidence": "trace",
+    "edit_range": {
+     "end_line": 21,
+     "kind": "symbol_block",
+     "start_line": 14
+    },
+    "evidence_id": "d233637c844adbafb911f23a",
+    "hypothesis_id": "H2",
+    "path": "app/auth/session.py",
+    "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+    "score": 100.0,
+    "span_lines": 8,
+    "symbol": "validate_token",
+    "why": [
+     "execution_trace_graft"
+    ]
+   }
+  ],
+  "failure_memory_hits": [
+   {
+    "command": "pytest -q",
+    "error_excerpt": "Traceback (most recent call last):\n    raise KeyError(\"expired session\")\nKeyError: 'expired session'\nFAILED tests/test_session.py::test_validate_token_rejects_missing - KeyError",
+    "evidence_targets": [
+     {
+      "confidence": "trace",
+      "edit_range": {
+       "end_line": 14,
+       "kind": "symbol_block",
+       "start_line": 12
+      },
+      "evidence_id": "bfbc74d7ee6a0451adc60f05",
+      "line": 13,
+      "path": "app/auth/login.py",
+      "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+      "reasons": [
+       "execution_trace_graft"
+      ],
+      "symbol": "logout"
+     },
+     {
+      "confidence": "trace",
+      "edit_range": {
+       "end_line": 21,
+       "kind": "symbol_block",
+       "start_line": 14
+      },
+      "evidence_id": "d233637c844adbafb911f23a",
+      "line": 17,
+      "path": "app/auth/session.py",
+      "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+      "reasons": [
+       "execution_trace_graft"
+      ],
+      "symbol": "validate_token"
+     }
+    ],
+    "exit_code": 1,
+    "observed_at": "2026-11-01T12:00:00+00:00",
+    "score": 15,
+    "signature": "4978aea970789c775799ae90",
+    "timed_out": null
+   }
+  ],
+  "intent_contract": "execution_trace_fast_path_before_zero_hesitation_edit",
+  "observability": {
+   "beam_width": 2,
+   "ranking_trace_id": "b155359e1f041a11507ea789",
+   "risk_level": "low",
+   "top_confidence": 0.95
+  },
+  "ok": true,
+  "structured_task": {
+   "confidence": 0.95,
+   "likely_subsystem": "app",
+   "objective": "crash on logout",
+   "probable_files": [
+    {
+     "confidence": "trace",
+     "edit_range": {
+      "end_line": 14,
+      "kind": "symbol_block",
+      "start_line": 12
+     },
+     "evidence_id": "bfbc74d7ee6a0451adc60f05",
+     "path": "app/auth/login.py",
+     "symbol": "logout"
+    },
+    {
+     "confidence": "trace",
+     "edit_range": {
+      "end_line": 21,
+      "kind": "symbol_block",
+      "start_line": 14
+     },
+     "evidence_id": "d233637c844adbafb911f23a",
+     "path": "app/auth/session.py",
+     "symbol": "validate_token"
+    }
+   ],
+   "risk_level": "low",
+   "rollback_strategy": "use inspect_git_state(diff, target_file) and restore the exact edit_source_code proof range if validation fails",
+   "runtime_signal_present": true,
+   "validation_strategy": {
+    "fallback": "run the smallest build/test command that covers the top causal dependency",
+    "primary": "validate the edited span and its nearest tests, then inspect git diff",
+    "suggested_commands": [
+     "python3 -m pytest tests/test_session.py",
+     "python3 -m py_compile app/auth/login.py",
+     "python3 -m py_compile app/auth/session.py"
+    ]
+   }
+  },
+  "targets": [
+   {
+    "causal_chain": {
+     "config_dependencies": [
+      "pyproject.toml"
+     ],
+     "failure_memory_signatures": [
+      "4978aea970789c775799ae90"
+     ],
+     "likely_tests": [],
+     "primary_span": {
+      "edit_range": {
+       "end_line": 14,
+       "kind": "symbol_block",
+       "start_line": 12
+      },
+      "evidence_id": "bfbc74d7ee6a0451adc60f05",
+      "line": 13,
+      "path": "app/auth/login.py",
+      "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+      "symbol": "logout"
+     },
+     "runtime_trace": true,
+     "signals": [
+      "execution_trace_graft"
+     ]
+    },
+    "confidence": "trace",
+    "edit_range": {
+     "end_line": 14,
+     "kind": "symbol_block",
+     "start_line": 12
+    },
+    "evidence_id": "bfbc74d7ee6a0451adc60f05",
+    "line": 13,
+    "next_step": "Call query_context with target_node=path, then search_source on the returned symbol/anchor, then edit_source_code immediately.",
+    "numbered_text": "    11: \n    12: async def logout(token):\n    13:     store.validate_token(token)\n    14:     return True",
+    "path": "app/auth/login.py",
+    "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+    "reasons": [
+     "execution_trace_graft"
+    ],
+    "score": 100.0,
+    "symbol": "logout"
+   },
+   {
+    "causal_chain": {
+     "config_dependencies": [
+      "pyproject.toml"
+     ],
+     "failure_memory_signatures": [
+      "4978aea970789c775799ae90"
+     ],
+     "likely_tests": [
+      "tests/test_session.py"
+     ],
+     "primary_span": {
+      "edit_range": {
+       "end_line": 21,
+       "kind": "symbol_block",
+       "start_line": 14
+      },
+      "evidence_id": "d233637c844adbafb911f23a",
+      "line": 17,
+      "path": "app/auth/session.py",
+      "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+      "symbol": "validate_token"
+     },
+     "runtime_trace": true,
+     "signals": [
+      "execution_trace_graft"
+     ]
+    },
+    "confidence": "trace",
+    "edit_range": {
+     "end_line": 21,
+     "kind": "symbol_block",
+     "start_line": 14
+    },
+    "evidence_id": "d233637c844adbafb911f23a",
+    "line": 17,
+    "next_step": "Call query_context with target_node=path, then search_source on the returned symbol/anchor, then edit_source_code immediately.",
+    "numbered_text": "    15:         if not token:\n    16:             raise ValueError(\"missing token\")\n    17:         if token not in self.sessions:\n    18:             raise KeyError(\"expired session\")\n    19:         return self.sessions[token]",
+    "path": "app/auth/session.py",
+    "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+    "reasons": [
+     "execution_trace_graft"
+    ],
+    "score": 100.0,
+    "symbol": "validate_token"
+   }
+  ],
+  "terms": [
+   "crash",
+   "logout",
+   "traceback",
+   "most",
+   "recent",
+   "call",
+   "last",
+   "file",
+   "app",
+   "auth",
+   "login",
+   "line",
+   "store",
+   "validate",
+   "token",
+   "session"
+  ],
+  "truncated": false
+ },
+ "record_failure_memory": {
+  "path": ".graphkv/failure_memory.jsonl",
+  "recorded": true,
+  "signature": "4978aea970789c775799ae90"
+ },
+ "sandbox_policy": [
+  {
+   "ephemeral_snapshot": true,
+   "network_disabled": true,
+   "requires_human_approval": false,
+   "risk_reasons": [],
+   "tier": "tier_1_validation",
+   "workspace_mount_mode": "rw"
+  },
+  {
+   "ephemeral_snapshot": true,
+   "network_disabled": false,
+   "requires_human_approval": false,
+   "risk_reasons": [
+    "network_command",
+    "dependency_install"
+   ],
+   "tier": "tier_2_dependency_install",
+   "workspace_mount_mode": "rw"
+  },
+  {
+   "ephemeral_snapshot": true,
+   "network_disabled": true,
+   "requires_human_approval": false,
+   "risk_reasons": [
+    "destructive_or_host_control_command"
+   ],
+   "tier": "tier_1_validation",
+   "workspace_mount_mode": "rw"
+  }
+ ],
+ "search_source_payload": {
+  "matches": [
+   {
+    "edit_range": {
+     "end_line": 14,
+     "kind": "symbol_block",
+     "start_line": 12
+    },
+    "evidence_id": "bfbc74d7ee6a0451adc60f05",
+    "line": 13,
+    "numbered_text": "    12: async def logout(token):\n    13:     store.validate_token(token)\n    14:     return True",
+    "path": "app/auth/login.py",
+    "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+    "symbol": "logout"
+   },
+   {
+    "edit_range": {
+     "end_line": 21,
+     "kind": "symbol_block",
+     "start_line": 14
+    },
+    "evidence_id": "5605ff69b375c71f97b950fd",
+    "line": 14,
+    "numbered_text": "    13: \n    14:     def validate_token(self, token):\n    15:         if not token:",
+    "path": "app/auth/session.py",
+    "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+    "symbol": "validate_token"
+   },
+   {
+    "edit_range": {
+     "end_line": 9,
+     "kind": "symbol_block",
+     "start_line": 4
+    },
+    "evidence_id": "3874cd937012c3d14a2be17b",
+    "line": 4,
+    "numbered_text": "     3: \n     4: def test_validate_token_rejects_missing():\n     5:     store = SessionStore()",
+    "path": "tests/test_session.py",
+    "range_sha256": "a87cfa72191879b8794b0a62c9d8415021cff3fd982a1b95071b1a5e8285c172",
+    "symbol": "test_validate_token_rejects_missing"
+   },
+   {
+    "edit_range": {
+     "end_line": 9,
+     "kind": "symbol_block",
+     "start_line": 4
+    },
+    "evidence_id": "4b9cb6c0f719396ac5c31504",
+    "line": 7,
+    "numbered_text": "     6:     try:\n     7:         store.validate_token(\"\")\n     8:     except ValueError:",
+    "path": "tests/test_session.py",
+    "range_sha256": "a87cfa72191879b8794b0a62c9d8415021cff3fd982a1b95071b1a5e8285c172",
+    "symbol": "test_validate_token_rejects_missing"
+   }
+  ],
+  "ok": true,
+  "truncated": false
+ },
+ "source_slice_payload": {
+  "end_line": 9,
+  "evidence_id": "b893d3c54224619fd5fa43c5",
+  "numbered_text": "     5: \n     6: def login(user_id, password):\n     7:     if password != \"secret\":\n     8:         raise PermissionError(\"bad password\")\n     9:     return store.create_session(user_id)",
+  "ok": true,
+  "path": "app/auth/login.py",
+  "range_sha256": "e06e9a307b3d8154680d1bd5271ef566a5485f176c423f0d52cbfb983d5be6af",
+  "start_line": 5
+ },
+ "stack_trace_targets": [
+  {
+   "confidence": "trace",
+   "edit_range": {
+    "end_line": 14,
+    "kind": "symbol_block",
+    "start_line": 12
+   },
+   "evidence_id": "bfbc74d7ee6a0451adc60f05",
+   "line": 13,
+   "numbered_text": "    11: \n    12: async def logout(token):\n    13:     store.validate_token(token)\n    14:     return True",
+   "path": "app/auth/login.py",
+   "range_sha256": "b9ef15a59a446abdcc03691bf48c75e69e6603d3dcb0ecb04c1067fcbe40940f",
+   "reasons": [
+    "execution_trace_graft"
+   ],
+   "score": 100.0,
+   "symbol": "logout"
+  },
+  {
+   "confidence": "trace",
+   "edit_range": {
+    "end_line": 21,
+    "kind": "symbol_block",
+    "start_line": 14
+   },
+   "evidence_id": "d233637c844adbafb911f23a",
+   "line": 17,
+   "numbered_text": "    15:         if not token:\n    16:             raise ValueError(\"missing token\")\n    17:         if token not in self.sessions:\n    18:             raise KeyError(\"expired session\")\n    19:         return self.sessions[token]",
+   "path": "app/auth/session.py",
+   "range_sha256": "704ba5df5fe6f8aacd96123275bae997bf515d1e3fceef6df79cdcdf763682bb",
+   "reasons": [
+    "execution_trace_graft"
+   ],
+   "score": 100.0,
+   "symbol": "validate_token"
+  }
+ ],
+ "symbol_name_for_line": [
+  null,
+  null,
+  null,
+  null,
+  "SessionStore",
+  "__init__",
+  null,
+  null,
+  "create_session",
+  null,
+  null,
+  null,
+  null,
+  "validate_token",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "symbol_range_near_line": [
+  [
+   null,
+   1,
+   1,
+   "line"
+  ],
+  [
+   "create_session",
+   9,
+   12,
+   "symbol_block"
+  ],
+  [
+   "validate_token",
+   14,
+   21,
+   "symbol_block"
+  ],
+  [
+   "validate_token",
+   14,
+   21,
+   "symbol_block"
+  ]
+ ],
+ "truncate_lines": {
+  "line_count": 10,
+  "text": "l0\nl1\nl2\nl3",
+  "truncated": true
+ }
+}

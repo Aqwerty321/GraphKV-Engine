@@ -1,6 +1,6 @@
 # Install or run with uv:
 #   uv run --with-requirements mcp-server/requirements.txt python mcp-server/server.py
-mcp
+mcp>=1.10,<2  # mcp 2.x renamed FastMCP -> MCPServer; server.py uses the 1.x API
 docker
 websockets
 nats-py

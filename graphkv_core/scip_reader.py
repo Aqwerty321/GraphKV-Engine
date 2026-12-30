@@ -256,7 +256,7 @@ def read_graph(
         edges[k] = ScipEdge(src, dst, kind, path, line, 1) if e is None else ScipEdge(e.src, e.dst, e.kind, e.path, e.line, e.count + 1)
 
     for key, sym in list(graph.symbols.items()):
-        parent = _innermost(doc_defs.get(sym.path, []), sym.name_line, exclude=key)
+        parent = _enclosing(doc_defs.get(sym.path, []), sym)
         graph.symbols[key] = _with_parent(sym, parent)
         add(parent or f"file:{sym.path}", key, "contains", sym.path, sym.name_line)
 
@@ -294,15 +294,36 @@ def read_graph(
     return graph
 
 
-def _innermost(spans: list[tuple[int, int, str]], line: int, exclude: str | None = None) -> str | None:
+def _innermost(spans: list[tuple[int, int, str]], line: int) -> str | None:
     best: tuple[int, str] | None = None
     for start, end, key in spans:
         if start > line:
             break
-        if key != exclude and start <= line <= end:
+        if start <= line <= end:
             width = end - start
             if best is None or width <= best[0]:
                 best = (width, key)
+    return best[1] if best else None
+
+
+def _enclosing(spans: list[tuple[int, int, str]], sym: ScipSymbol) -> str | None:
+    """The innermost definition around `sym`. It must be wider than `sym`, or as wide and named as its owner
+    (a name that starts with the owner's also decides between owners of one width):
+    a file compiled twice with a renamed function (`#define main other_main`) gives the same lines two symbols,
+    and taking either as the other's parent makes a cycle."""
+    own = sym.end_line - sym.start_line
+    best: tuple[tuple[int, bool, int], str] | None = None
+    for start, end, key in spans:
+        if start > sym.name_line:
+            break
+        if key == sym.key or end < sym.name_line:
+            continue
+        width, foreign = end - start, not sym.key.startswith(key)
+        if width < own or (width == own and foreign):
+            continue
+        rank = (width, foreign, -len(key))
+        if best is None or rank <= best[0]:
+            best = (rank, key)
     return best[1] if best else None
 
 

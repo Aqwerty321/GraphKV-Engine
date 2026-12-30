@@ -78,3 +78,34 @@ def test_read_graph_builds_contains_calls_references_implements():
     assert ("file:pkg/login.py", k(store), "imports") in edges
     assert (k(store), k(base), "implements") in edges
     assert not any("vendor" in e.src or "vendor" in e.dst for e in g.edges)
+
+
+def test_a_file_compiled_twice_gives_no_parent_cycle():
+    """`#define main chain_main` in a second build: the same lines carry two symbols, one per build."""
+    idx = scip_pb2.Index()
+    d = idx.documents.add(); d.relative_path = "chain.cpp"; d.language = "CPP"
+    for f in ("main", "chain_main"):
+        fn, hit = f"cxx . . $ {f}(ab).", f"cxx . . $ {f}(ab).Hit#"
+        _occ(d, fn, [0, 4, 8], 1, [0, 0, 9, 1])
+        _occ(d, hit, [3, 9, 12], 1, [3, 2, 6, 3])
+        _occ(d, hit + "lane.", [4, 8, 12], 1)
+    g = read_graph(idx, project="demo")
+    for key in g.symbols:
+        seen, k = set(), key
+        while k:
+            assert k not in seen, f"{key} is its own ancestor"
+            seen.add(k)
+            k = g.symbols[k].parent_key
+    assert g.symbols["cxx . . $ main(ab).Hit#"].parent_key == "cxx . . $ main(ab)."
+    assert g.symbols["cxx . . $ chain_main(ab).Hit#"].parent_key == "cxx . . $ chain_main(ab)."
+    assert g.symbols["cxx . . $ main(ab).Hit#lane."].parent_key.endswith("Hit#")
+
+
+def test_one_line_nesting_keeps_its_owner():
+    idx = scip_pb2.Index()
+    d = idx.documents.add(); d.relative_path = "a.cpp"; d.language = "CPP"
+    _occ(d, "cxx . . $ A#", [0, 7, 8], 1, [0, 0, 0, 30])
+    _occ(d, "cxx . . $ A#B#", [0, 18, 19], 1, [0, 11, 0, 25])
+    g = read_graph(idx, project="demo")
+    assert g.symbols["cxx . . $ A#B#"].parent_key == "cxx . . $ A#"
+    assert g.symbols["cxx . . $ A#"].parent_key is None
